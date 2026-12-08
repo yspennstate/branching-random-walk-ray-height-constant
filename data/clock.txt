@@ -1,0 +1,12 @@
+kappa=0.5 r=1.001e+06 i-th ratio sum log H_j/(H_i/kappa) = 1.1157   1+(loglog r-1)/log r = 1.1177
+kappa=0.5 r=1.000e+09 i-th ratio sum log H_j/(H_i/kappa) = 1.0979   1+(loglog r-1)/log r = 1.0980
+kappa=0.5 r=1.000e+12 i-th ratio sum log H_j/(H_i/kappa) = 1.0843   1+(loglog r-1)/log r = 1.0839
+kappa=0.5 r=1.000e+15 i-th ratio sum log H_j/(H_i/kappa) = 1.0740   1+(loglog r-1)/log r = 1.0736
+kappa=1.0 r=1.002e+06 i-th ratio sum log H_j/(H_i/kappa) = 1.1164   1+(loglog r-1)/log r = 1.1177
+kappa=1.0 r=1.000e+09 i-th ratio sum log H_j/(H_i/kappa) = 1.0979   1+(loglog r-1)/log r = 1.0980
+kappa=1.0 r=1.000e+12 i-th ratio sum log H_j/(H_i/kappa) = 1.0843   1+(loglog r-1)/log r = 1.0839
+kappa=1.0 r=1.000e+15 i-th ratio sum log H_j/(H_i/kappa) = 1.0740   1+(loglog r-1)/log r = 1.0736
+kappa=2.0 r=1.006e+06 i-th ratio sum log H_j/(H_i/kappa) = 1.1193   1+(loglog r-1)/log r = 1.1177
+kappa=2.0 r=1.000e+09 i-th ratio sum log H_j/(H_i/kappa) = 1.0981   1+(loglog r-1)/log r = 1.0980
+kappa=2.0 r=1.000e+12 i-th ratio sum log H_j/(H_i/kappa) = 1.0843   1+(loglog r-1)/log r = 1.0839
+kappa=2.0 r=1.000e+15 i-th ratio sum log H_j/(H_i/kappa) = 1.0740   1+(loglog r-1)/log r = 1.0736

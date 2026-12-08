@@ -1,0 +1,8 @@
+t=1.00 m=1.00 q=4.00: grid min 2.82842712  formula 2sqrt(m(q-2)/t) = 2.82842712
+t=0.70 m=2.30 q=3.50: grid min 4.44007722  formula 2sqrt(m(q-2)/t) = 4.44007722
+t=2.00 m=0.40 q=6.00: grid min 1.78885438  formula 2sqrt(m(q-2)/t) = 1.78885438
+floor iteration a=2.00 D=1.01 (a^2/4=1.0000): b_j >= a after 30 steps (b_j = 2.9264)
+floor iteration a=2.00 D=1.10 (a^2/4=1.0000): b_j >= a after 9 steps (b_j = 5.0038)
+floor iteration a=2.00 D=1.50 (a^2/4=1.0000): b_j >= a after 4 steps (b_j = 12.0000)
+floor iteration a=1.90 D=1.00 (a^2/4=0.9025): b_j >= a after 8 steps (b_j = 2.0215)
+a=2, D=0.99 < a^2/4: iteration converges to 0.900000 < a (fixed point 0.900000)

@@ -1,0 +1,23 @@
+P(six children at +2) = 3e^2/4 - 5 = 0.541792074197988
+tilted mass at +2: (5 + p6) e^{-2} = 0.75
+sum pi_j = 0.0644554595078 (< 1)
+s=0: b_j in [0,1], K_j>=1 and mean count = j for j<=3000: True; small-family intensity * j^{1+beta_s} over 10<=j<=3000 in [0.7576, 0.9990]
+s=1/2: b_j in [0,1], K_j>=1 and mean count = j for j<=3000: True; small-family intensity * j^{1+beta_s} over 10<=j<=3000 in [0.6408, 0.9990]
+s=1: b_j in [0,1], K_j>=1 and mean count = j for j<=3000: True; small-family intensity * j^{1+beta_s} over 10<=j<=3000 in [0.7576, 0.9990]
+max_j<200 |e^j pi_j j - d_j| = 1.2154e-63
+theta(10) e^10 10^4 = 1.023578059  (-> e/(e-1) = 1.581976707)
+theta(100) e^100 100^4 = 1.50191666  (-> e/(e-1) = 1.581976707)
+theta(1000) e^1000 1000^4 = 1.573523962  (-> e/(e-1) = 1.581976707)
+theta(10000) e^10000 10000^4 = 1.581062795  (-> e/(e-1) = 1.581976707)
+partial sum_{j<=1000} d_j (1 + j + log L_j) = 1.570497
+partial sum_{j<=10000} d_j (1 + j + log L_j) = 1.601318
+partial sum_{j<=100000} d_j (1 + j + log L_j) = 1.610885
+H=16: sum_{j>H^{3/4}} pi_j b_j (s=0) = 8.3284e-16 ; 2^{-H^{9/8}} = 1.5434e-7
+H=64: sum_{j>H^{3/4}} pi_j b_j (s=0) = 2.7468e-48 ; 2^{-H^{9/8}} = 3.9693e-33
+H=256: sum_{j>H^{3/4}} pi_j b_j (s=0) = 1.8403e-192 ; 2^{-H^{9/8}} = 7.4583e-155
+interval of Theorem 1.1 for this nu and theta: p<2, q>4: [2, 2 sqrt 2] = [2, 2.828427]
+a_1(s) = 2 sqrt(2 - s) at s=0.00: 2.828427
+a_1(s) = 2 sqrt(2 - s) at s=0.25: 2.645751
+a_1(s) = 2 sqrt(2 - s) at s=0.50: 2.449490
+a_1(s) = 2 sqrt(2 - s) at s=0.75: 2.236068
+a_1(s) = 2 sqrt(2 - s) at s=1.00: 2.000000

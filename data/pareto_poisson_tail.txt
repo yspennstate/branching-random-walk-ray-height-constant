@@ -1,0 +1,12 @@
+t=1.0 beta=1.5 y=   50: theta e^{ty} y^{beta+1} = 0.3574559   beta/(4t) = 0.375
+t=1.0 beta=1.5 y=  500: theta e^{ty} y^{beta+1} = 0.37313801   beta/(4t) = 0.375
+t=1.0 beta=1.5 y= 5000: theta e^{ty} y^{beta+1} = 0.37481263   beta/(4t) = 0.375
+t=1.0 beta=2.5 y=   50: theta e^{ty} y^{beta+1} = 0.58480345   beta/(4t) = 0.625
+t=1.0 beta=2.5 y=  500: theta e^{ty} y^{beta+1} = 0.62066395   beta/(4t) = 0.625
+t=1.0 beta=2.5 y= 5000: theta e^{ty} y^{beta+1} = 0.62456289   beta/(4t) = 0.625
+t=2.0 beta=1.5 y=   50: theta e^{ty} y^{beta+1} = 0.18296956   beta/(4t) = 0.1875
+t=2.0 beta=1.5 y=  500: theta e^{ty} y^{beta+1} = 0.18703288   beta/(4t) = 0.1875
+t=2.0 beta=1.5 y= 5000: theta e^{ty} y^{beta+1} = 0.18745314   beta/(4t) = 0.1875
+t=0.5 beta=3.0 y=   50: theta e^{ty} y^{beta+1} = 1.2989409   beta/(4t) = 1.5
+t=0.5 beta=3.0 y=  500: theta e^{ty} y^{beta+1} = 1.4764688   beta/(4t) = 1.5
+t=0.5 beta=3.0 y= 5000: theta e^{ty} y^{beta+1} = 1.4976048   beta/(4t) = 1.5

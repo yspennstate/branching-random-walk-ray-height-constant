@@ -1,0 +1,615 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Ph}{\widehat{\mathbb{P}}}
+\newcommand{\Eh}{\widehat{\mathbb{E}}}
+\newcommand{\Fc}{\mathcal{F}}
+
+\title[Ray heights with heavy-tailed tilted drops]{Explicit bounds for the $\sqrt{n\log n}$ ray-height constant of branching random walks with heavy-tailed tilted drops}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Consider a supercritical branching random walk on the real line under the assumptions of Theorem~1.2 of A\"id\'ekon, Hu and Shi: after tilting by the critical parameter $t^*$ the displacement law $\nu$ has positive mean $m$ and a polynomially heavy left tail. They proved that on survival the infimum over infinite rays $\xi$ of $\limsup_n V(\xi_n)/\sqrt{n\log n}$ is a constant $a_1\in(0,\infty)$, and asked for its value. We prove that $2\sqrt{m(p-1)/t^*}\le a_1\le2\sqrt{m(q-2)/t^*}$ whenever $\nu$ has a finite left moment of order $p$ and the probability that some child is born below $-y$ is at least $e^{-t^*y}y^{-q}$ for large $y$. When the two tails have matching exponents $\beta$ and $\beta+1$ this gives $a_1=2\sqrt{m(\beta-1)/t^*}$, for instance for Poisson offspring whose tilted law is a mixture of an atom and a law on the negative half-line with a regularly varying density. The bounds are optimal in the parameters of the hypotheses: for fixed values of these parameters the attainable values of $a_1$ form exactly the closed interval between the two bounds. For general laws the value of $a_1$ remains open. A family of reproduction laws with the same intensity measure, the same law of the set of occupied sites and the same law of the lowest child has $a_1=2\sqrt{2-s}$ for $0\le s\le1$, so $a_1$ also depends on how many siblings share a site.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $(V(u),u\in\T)$ be a branching random walk on $\R$: the root $\varnothing$ sits at $0$, every particle $u$ has children whose displacements from $V(u)$ form an independent copy of a point process $\aleph=\sum_{|u|=1}\delta_{V(u)}$, and $|u|$ denotes the generation of $u$. Write $\mu=\E\aleph$, assume $\mu(\R)>1$, let $\mathcal S$ be the survival event, $\Pb^*=\Pb(\,\cdot\mid\mathcal S)$, and $\varphi(s)=\log\int e^{-sx}\mu(dx)$. We follow the setting of A\"id\'ekon, Hu and Shi~\cite{AHS}. Assumption (H1) says that $\varphi(t)=0$ for some $t>0$, that $t^*$ is the smallest such $t$, and that $\int xe^{-t^*x}\mu(dx)$ is well defined and nonzero; (H1') is (H1) together with $\int xe^{-t^*x}\mu(dx)>0$ and $\mu((-\infty,0))>0$. Put
+\[
+ \Sigma=\sum_{|u|=1}e^{-t^*V(u)},\qquad \nu(dx)=\E\Big[\sum_{|u|=1}e^{-t^*V(u)}\delta_{V(u)}(dx)\Big],\qquad m=\int x\,\nu(dx),
+\]
+and $\vartheta(y)=\Pb(\exists\,|u|=1:V(u)\le-y)$. Since $\varphi(t^*)=0$, $\E\Sigma=1$ and $\nu$ is a probability measure, the law of one step of the tilted walk; $\vartheta$ is the tail of the drop to the lowest child. Let $h(n)=\sqrt{n\log n}$ and $x^-=\max(-x,0)$.
+
+\begin{theoremA}[{\cite[Theorem~1.2]{AHS}}]
+Assume (H1') and that there are $1<\alpha_1\le\alpha_2$ with
+\begin{equation}\label{eq:hyp}
+ \E\Big[\sum_{|u|=1}e^{-t^*V(u)}|V(u)|^{\alpha_1}\Big]<\infty,\qquad \vartheta(y)\ge e^{-t^*y}y^{-\alpha_2}\ \text{for all large }y,\qquad \E[\Sigma\log_+\Sigma]<\infty .
+\end{equation}
+Then there is a constant $a_1\in(0,\infty)$ such that $\Pb^*$-a.s.
+\[
+ \inf_{\xi}\ \limsup_{n\to\infty}\frac{V(\xi_n)}{h(n)}=a_1 .
+\]
+\end{theoremA}
+
+In~\cite{AHS} the infimum runs over a set $\partial\T$ of rays that also contains finite rays; the proof in~\cite[Section~6]{AHS}, like the later work of Chen and Hou~\cite{CH26}, concerns infinite rays $\xi=(\xi_0=\varnothing,\xi_1,\dots)$, and we read the infimum in this way throughout. The first condition in~\eqref{eq:hyp} gives $\int|x|^{\alpha_1}\nu(dx)<\infty$, in particular $m<\infty$; (H1') gives $m>0$. Open Question~2 of~\cite{AHS} asks: in Theorem~1.2, what is the value of $a_1$? Our first result answers it when the left tail of $\nu$ and the tail $\vartheta$ have matching polynomial exponents, and gives optimal bounds in general.
+
+\begin{theorem}\label{thm:main}
+Assume the hypotheses of Theorem~A. Let $p>1$ satisfy $\int(x^-)^p\,\nu(dx)<\infty$, and let $q$ satisfy $\vartheta(y)\ge e^{-t^*y}y^{-q}$ for all sufficiently large $y$. Then $q>p+1$ and
+\begin{equation}\label{eq:main}
+ 2\sqrt{\frac{m(p-1)}{t^*}}\ \le\ a_1\ \le\ 2\sqrt{\frac{m(q-2)}{t^*}} .
+\end{equation}
+In particular~\eqref{eq:main} holds with $p=\alpha_1$ and $q=\alpha_2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:value}
+Assume the hypotheses of Theorem~A and let $\beta>1$. If $\int(x^-)^p\nu(dx)<\infty$ for every $p<\beta$ and, for every $q>\beta+1$, $\vartheta(y)\ge e^{-t^*y}y^{-q}$ for all large $y$, then
+\[
+ a_1=2\sqrt{\frac{m(\beta-1)}{t^*}} .
+\]
+\end{corollary}
+
+The corollary applies, for example, to the Poisson laws of Lemma~\ref{lem:poisson} when $\Upsilon$ has a regularly varying density with index $-\beta-1$ (Section~\ref{sec:examples}). The inequality $q>p+1$ in Theorem~\ref{thm:main} (Lemma~\ref{lem:gap}) shows in particular that the hypotheses of Theorem~A force $\alpha_2>\alpha_1+1$, so the interval~\eqref{eq:main} is never empty. Its endpoints cannot be improved in terms of the parameters of Theorem~A.
+
+\begin{proposition}\label{prop:sharp}
+Let $t,m>0$, $\alpha_1>1$ and $\alpha_2>\alpha_1+1$. As the reproduction law ranges over all laws satisfying the hypotheses of Theorem~A with $t^*=t$, tilted mean $m$ and the exponents $\alpha_1,\alpha_2$, the set of values of $a_1$ is exactly $[\,2\sqrt{m(\alpha_1-1)/t},\,2\sqrt{m(\alpha_2-2)/t}\,]$. If $\alpha_2\le\alpha_1+1$, no law satisfies these hypotheses.
+\end{proposition}
+
+In general $a_1$ is not determined by $\nu$ and $\vartheta$, nor even by the law of the set of occupied sites: for the $\nu$ and $\vartheta$ of Theorem~\ref{thm:siblings} it takes every value in the interval allowed by Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:siblings}
+There is a family $(P_s)_{0\le s\le1}$ of laws of $\aleph$ (Section~\ref{sec:siblings}) with the following properties. The intensity measure $\mu$, the law of the random set $\{V(u):|u|=1\}$ and the law of $\min_{|u|=1}V(u)$ do not depend on $s$; $t^*=1$ and $m=1$; every $P_s$ satisfies the hypotheses of Theorem~A with $\alpha_1=3/2$ and $\alpha_2=5$; the left moments of $\nu$ are finite exactly below order $2$ and $\vartheta(y)$ is of order $e^{-y}y^{-4}$, so that Theorem~\ref{thm:main} gives the interval $[2,2\sqrt2]$. Under $P_s$,
+\[
+ a_1=2\sqrt{2-s} .
+\]
+\end{theorem}
+
+Under $P_s$ every family has one occupied negative site, and $s$ governs only the number of children placed there: at $s=1$ a site at $-j$ always receives $j$ children, while at $s=0$ it receives one child, except with probability at most $j2^{-j^{3/2}}$, when it receives $2^{\lceil j^{3/2}\rceil}$ children.
+
+\subsection*{What is new}
+Before this paper the only information about $a_1$ was Theorem~A itself: $a_1$ exists and lies in $(0,\infty)$. The proof of the lower bound in~\cite[Section~6.1]{AHS} works for every $a$ with $a^2t^*<\delta' m$ and $\delta'<\alpha_1-1$, so it gives $a_1\ge\sqrt{m(\alpha_1-1)/t^*}$; the upper bound of~\cite[Section~6.2]{AHS} is a constant $3C$ with $C$ large and is not explicit. To our knowledge, no value of $a_1$ or explicit bound has appeared since~\cite{AHS}. New here are the explicit two-sided bounds of Theorem~\ref{thm:main}, whose lower bound is twice the one implicit in~\cite{AHS}; the exact value in the matched case, Corollary~\ref{cor:value}, which is the first identification of $a_1$ for any law; the optimality of the bounds, Proposition~\ref{prop:sharp}; and Theorem~\ref{thm:siblings}, which shows that any formula for $a_1$ must use the sibling structure of the reproduction law and not only $\nu$ and $\vartheta$. Open Question~2 for a general law remains open.
+
+\subsection*{Related work}
+In the boundary case, where the tilted walk is centred, the analogous ray heights live on the scale $n^{1/3}$: Fang and Zeitouni proved that the consistent minimal displacement divided by $n^{1/3}$ converges to an explicit constant~\cite[Theorem~1]{FZ10} (obtained independently by Faraud, Hu and Shi~\cite[Theorem~1.4]{FHS12}), and Jaffuel identified the critical barrier $\tfrac32(3\pi^2\sigma^2)^{1/3}n^{1/3}$ for survival with absorption~\cite[Theorem~1.2]{J12}, which~\cite{AHS} restate as an explicit value of $\inf_\xi\limsup_nV(\xi_n)/n^{1/3}$. Under (H1') with polynomial tilted tails, Barral, Hu and Madaule found the limit law of the minimal position~\cite[Theorem~1.2]{BHM18}; in their proof the minimum is reached through a single large drop. The proof of Theorem~A in~\cite[Section~6.2]{AHS} builds on this mechanism, and so does our upper bound, which uses one late drop in each of a sequence of blocks. Chen and Hou~\cite[Theorem~1.5]{CH26} proved the analogue of Theorem~A for stretched-exponential tilted tails, on the scale $n^{1/(2-b)}$, again with an unidentified constant. Lemmas~\ref{lem:chernoff}--\ref{lem:bigjump} are a standard truncation argument in the spirit of Nagaev~\cite{Nag79}; we include the short proof for completeness. The proof in~\cite[Section~6.1]{AHS} uses the version of Denisov, Dieker and Shneer~\cite[Lemma~2.1]{DDS08}. Other recent work on the open questions of~\cite{AHS} concerns local times of rays: Skiredj and Berrada~\cite{SB26} treat Open Question~1(ii), and~\cite{Shm26} treats Open Question~3 and the $\liminf$ side of Open Question~1(ii); neither bears on $a_1$. The boundedness results of~\cite{AHS} were extended by Zhang~\cite{Zha26} and used by Curien, Hu and Qian~\cite{CHQ26}. For heavy-tailed displacements without exponential moments, Samanta~\cite{Sam26} found that a constraint along surviving rays doubles the first-moment threshold for the survival of branching random walks killed below a superlinear barrier, a phenomenon related to the floor iteration of Section~\ref{sec:lower}, and Samanta and Roy~\cite{SR26} studied the extremal behaviour and geometry of the surviving rays in that model.
+
+\subsection*{Method}
+Both bounds use blocks of about $\kappa h(n)$ generations. Along a block of $k$ steps the tilted walk gains about $mk$; falling behind by a fixed fraction of $k$ costs probability $k^{1-p+o(1)}$, the price of one big jump. For the lower bound, a ray confined between $bh(n)$ and $ah(n)$ gains at most about $(a-b)h(n)$ per block, so with $\kappa>(a-b)/m$ every block is such a big-jump event, and a first moment computation over all blocks pushes the ray above $ch(n)$ with $c$ close to $m(p-1)/(t^*(a-b))$. Feeding the new floor $c$ back in and iterating raises the floor above the ceiling $a$ as long as $a^2<4m(p-1)/t^*$; using only the floor $b=0$, as in~\cite[Section~6.1]{AHS}, gives $a^2<m(p-1)/t^*$, which accounts for the factor $2$. For the upper bound we keep, in each block, the descendants that climb at speed $m$ and then make exactly one drop, by the lowest child, near the end of the block. This sawtooth subtree is normalized block by block and survives with positive probability by a second moment bound that truncates the sum $\Sigma$ at ordinary steps and needs no second moment of $\Sigma$.
+
+Section~\ref{sec:prelim} collects the tools, Sections~\ref{sec:lower} and~\ref{sec:upper} prove the two bounds, Section~\ref{sec:examples} proves Corollary~\ref{cor:value} and Proposition~\ref{prop:sharp}, and Section~\ref{sec:siblings} proves Theorem~\ref{thm:siblings}. The numerical remarks are checks of single ingredients; none of them estimates $a_1$, which simulation cannot do at accessible sizes (Remark~\ref{rem:clocknum}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $t=t^*$. Particles are labelled in the Ulam--Harris way; $u_\ell$ is the ancestor of $u$ in generation $\ell$, and the children of a particle $w$ are labelled $w1,w2,\dots$. The family of $w$ is the labelled sequence $\aleph_w$ of displacements $X_{wi}=V(wi)-V(w)$, and $\Sigma_w=\sum_ie^{-tX_{wi}}$. Since $\E\Sigma=1$, $\Sigma_w<\infty$ for all $w$ almost surely, so a family has finitely many children in every half-line $(-\infty,B]$, and the lowest child of a nonempty family exists. Let $\Fc_n$ be the $\sigma$-field generated by the first $n$ generations.
+
+\subsection{The marked many-to-one formula}
+A mark is a pair $(\aleph,i)$ of a family and the label of one of its children. Let $\Ph$ be the probability measure on marks given by
+\[
+ \Ph\big(\aleph\in A,\ i=k\big)=\E\big[\mathbf 1_{\{\aleph\in A\}}\mathbf 1_{\{k\le\#\aleph\}}e^{-tX_k}\big],
+\]
+where $X_k$ is the displacement of child $k$ of $\aleph$; its total mass is $\E\Sigma=1$. Under $\Ph$ the displacement $X_i$ of the marked child has law $\nu$. Let $(M_\ell)_{\ell\ge0}$, $M_\ell=(\aleph_\ell,I_\ell)$, be independent with law $\Ph$, let $\xi_\ell$ be the displacement of the marked child of $M_\ell$, and $S_n=\sum_{\ell<n}\xi_\ell$; we keep the notation $\Ph,\Eh$ for this product measure. For a particle $u$ with $|u|=n$ and $\ell<n$ let $M_\ell(u)=(\aleph_{u_\ell},i)$, where $u_{\ell+1}=u_\ell i$.
+
+\begin{lemma}\label{lem:mto}
+For $n\ge1$ and every measurable $G\ge0$ on sequences of $n$ marks,
+\[
+ \E\Big[\sum_{|u|=n}e^{-tV(u)}G\big(M_0(u),\dots,M_{n-1}(u)\big)\Big]=\Eh\big[G(M_0,\dots,M_{n-1})\big],
+\]
+and consequently $\E\big[\sum_{|u|=n}G(M_0(u),\dots,M_{n-1}(u))\big]=\Eh\big[e^{tS_n}G(M_0,\dots,M_{n-1})\big]$.
+\end{lemma}
+
+\begin{proof}
+For $n=1$ this is the definition of $\Ph$. Assume it for $n$. Conditionally on $\Fc_1$, the subtrees rooted at the children $i$ of the root are independent copies of the whole process, shifted by $X_i$. Applying the induction hypothesis in each of them,
+\[
+ \E\Big[\sum_{|u|=n+1}e^{-tV(u)}G\,\Big|\,\Fc_1\Big]=\sum_ie^{-tX_i}\,\Eh\big[G\big((\aleph_\varnothing,i),M_0,\dots,M_{n-1}\big)\big],
+\]
+and taking expectations gives the claim for $n+1$ by the definition of $\Ph$. The second identity follows by applying the first to $e^{tS_n}G$.
+\end{proof}
+
+Without marks this is the many-to-one formula~\cite[Fact~2.1]{AHS}, \cite[Theorem~1.1]{Shi15}; the marked form is implicit in the spine constructions of Lyons~\cite{Lyo97} and of Biggins and Kyprianou~\cite{BK04}. We use the marks to know, along a path, the sum $\Sigma$ of the parent's family and whether the chosen child is its lowest child.
+
+\subsection{The block clock}
+\begin{lemma}\label{lem:clock}
+Let $\kappa>0$, let $r_0\ge3$ be an integer with $\kappa h(r_0)\ge1$, and define $H_i=h(r_i)$, $k_i=\lfloor\kappa H_i\rfloor$ and $r_{i+1}=r_i+k_i$. Then, as $i\to\infty$,
+\begin{enumerate}
+\item[(i)] $H_{i+1}-H_i\sim\kappa\log H_i$, so that $H_{i+1}-H_i\le2\kappa\log H_i$ for large $i$ and $H_{i+1}/H_i\to1$;
+\item[(ii)] $i=o(H_i)$;
+\item[(iii)] $\sum_{j<i}\log H_j\sim H_i/\kappa$;
+\item[(iv)] if $r_i\le n<r_{i+1}$, then $H_i\le h(n)<H_{i+1}$, so $h(n)/H_i\to1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $k_i\ge1$, $r_i\to\infty$, and $k_i\le\kappa H_i=o(r_i)$. By the mean value theorem $H_{i+1}-H_i=h'(\rho_i)k_i$ for some $\rho_i\in[r_i,r_{i+1}]$, where $h'(r)=(\log r+1)/(2h(r))$. As $\rho_i/r_i\to1$, $h'(\rho_i)\sim h'(r_i)$, hence $H_{i+1}-H_i\sim\kappa H_i(\log r_i+1)/(2H_i)\sim\kappa\log H_i$, because $\log H_i=\frac12(\log r_i+\log\log r_i)$. This gives (i); in particular the increments of $H_i$ tend to infinity, which gives (ii) by Ces\`aro's lemma. The sequence $H_i$ increases to infinity and $\log H_i/(H_{i+1}-H_i)\to1/\kappa$, so the Stolz--Ces\`aro theorem gives (iii). Part (iv) follows from the monotonicity of $h$ and (i).
+\end{proof}
+
+\begin{remark}\label{rem:clocknum}
+The convergence in (iii) is slow. The ratio of the increments in (iii) is
+\[
+ \frac{\log H_i}{(H_{i+1}-H_i)/\kappa}\approx1+\frac{\log\log r_i-1}{\log r_i},
+\]
+and the program \nolinkurl{code/clock.py} finds the ratio $\sum_{j<i}\log H_j/(H_i/\kappa)$ equal to $1.098$, $1.084$ and $1.074$ at $r_i\approx10^9,10^{12},10^{15}$, for $\kappa=0.5,1,2$ alike, in agreement with this approximation (output in \nolinkurl{data/clock.txt}). The proofs only use (iii) up to $o(1)$, but the relative errors of order $(\log\log n)/\log n$ make a direct numerical estimate of $a_1$ from simulated ray heights unreliable at accessible $n$.
+\end{remark}
+
+\subsection{One big jump}
+\begin{lemma}\label{lem:chernoff}
+Let $U,U_1,U_2,\dots$ be i.i.d.\ with $\E U\le0$ and $\E|U|^v<\infty$ for some $v\in(1,2]$, and put $z_k=k/(\log k)^2$. For all $\varepsilon>0$ and $D>0$, for all large $k$,
+\[
+ \Pb\Big(\sum_{\ell\le k}\min(U_\ell,z_k)\ge\varepsilon k\Big)\le2k^{-\varepsilon D}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $w\le1$ we have $e^w\le1+w+|w|^v$: for $0\le w\le1$, $e^w-1-w\le(e-2)w^2\le w^v$, and for $w<0$, $e^w-1-w\le\min(w^2/2,|w|)\le|w|^v$. Let $\lambda=D\log k/k$. Then $\lambda\min(U,z_k)\le D/\log k\le1$ for large $k$, and since $\E\min(U,z_k)\le\E U\le0$ and $|\min(U,z_k)|\le|U|$,
+\[
+ \E e^{\lambda\min(U,z_k)}\le1+\lambda^v\E|U|^v .
+\]
+By Markov's inequality the probability is at most
+\[
+ \exp\big(-\lambda\varepsilon k+k\lambda^v\E|U|^v\big)=k^{-\varepsilon D}\exp\big(D^v(\log k)^vk^{1-v}\E|U|^v\big)\le2k^{-\varepsilon D}
+\]
+for large $k$.
+\end{proof}
+
+\begin{lemma}\label{lem:bigjump}
+Let $X_1,X_2,\dots$ be i.i.d.\ with law $\nu$, $S_k=X_1+\dots+X_k$, and let $p>1$ with $\int(x^-)^p\nu(dx)<\infty$. For every $d<m$ there is $C$ such that for all $k\ge2$
+\[
+ \Pb(S_k\le dk)\le Ck^{1-p}(\log k)^{2p}.
+\]
+\end{lemma}
+
+\begin{proof}
+By monotone convergence $m_M=\E\min(X,M)\uparrow m$ as $M\to\infty$; fix $M$ with $m_M>d$ and let $U_\ell=m_M-\min(X_\ell,M)$. Then $\E U=0$, $U\ge m_M-M$ and $U^+\le|m_M|+X^-$, so $\E|U|^v<\infty$ with $v=\min(p,2)$. On $\{S_k\le dk\}$ we have $\sum_\ell U_\ell\ge\varepsilon k$ with $\varepsilon=m_M-d$. Either some $U_\ell>z_k$, which has probability at most $k\Pb(X^->z_k-|m_M|)\le C'k z_k^{-p}=C'k^{1-p}(\log k)^{2p}$, or all $U_\ell\le z_k$ and then $\sum_\ell\min(U_\ell,z_k)\ge\varepsilon k$, which by Lemma~\ref{lem:chernoff} with $D=p/\varepsilon$ has probability at most $2k^{-p}$ for large $k$.
+\end{proof}
+
+\begin{remark}\label{rem:dp}
+For the lattice law $\nu\{2\}=3/4$, $\nu\{-j\}=1/(j(j+1)(j+2))$, $j\ge1$, of Example~\ref{ex:lattice} ($m=1$, left moments finite exactly below order $2$), the program \nolinkurl{code/one_big_jump_dp.py} computes $\Pb(S_k\le dk)$ exactly by dynamic programming. Since the walk rises by at most $2$ per step, mass that falls below $dk-2k$ can be absorbed and counted, which makes the computation exact on a finite window. For $d=1/2$ it finds $k\Pb(S_k\le k/2)=3.209,\ 2.791,\ 2.424,\ 2.219,\ 2.114$ at $k=100,200,400,800,1600$, decreasing to the one-big-jump value $\lim_kk\,\Pb(S_k\le dk)=1/(2(1-d)^2)=2$; for $d=0$ the values $0.591,\dots,0.508$ approach $1/2$ (output in \nolinkurl{data/one_big_jump_dp.txt}). This is the rate $k^{1-p+o(1)}$ with $p\uparrow2$.
+\end{remark}
+
+\subsection{The exponents are separated}
+\begin{lemma}\label{lem:gap}
+If $p>1$, $\int(x^-)^p\nu(dx)<\infty$ and $\vartheta(y)\ge e^{-ty}y^{-q}$ for all large $y$, then $q>p+1$.
+\end{lemma}
+
+\begin{proof}
+Let $Y=-\min_{|u|=1}V(u)$ when the first generation is nonempty, and $Y=-\infty$ otherwise. Then $\vartheta(y)=\Pb(Y\ge y)$. On $\{Y\ge1\}$ the lowest child alone gives $\sum_{|u|=1}e^{-tV(u)}(V(u)^-)^p\ge e^{tY}Y^p$, hence $\E[g(Y);Y\ge1]\le\int(x^-)^p\nu(dx)<\infty$ with $g(y)=e^{ty}y^p$. Let $y_0\ge1$ be such that the bound on $\vartheta$ holds for $y\ge y_0$. Since $g'(s)\ge te^{ts}s^p$ and $\Pb(Y>s)\ge\vartheta(s+1)$,
+\[
+ \E[g(Y);Y\ge y_0]\ge\int_{y_0}^\infty g'(s)\Pb(Y>s)\,ds\ge te^{-t}\int_{y_0}^\infty s^p(s+1)^{-q}\,ds ,
+\]
+which is infinite when $q\le p+1$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+A restriction is a sequence $R=(R_\ell)_{\ell\ge0}$ of measurable sets of marks. A particle $u$ (or an infinite ray) is $R$-admissible after time $T$ if $M_\ell(u)\in R_\ell$ for all $T\le\ell<|u|$. The trivial restriction allows every mark. For $a>0$ and $b<a$ consider the statement
+\begin{itemize}
+\item[$(\mathrm A_b)$] almost surely, every infinite ray $\xi$ with $V(\xi_n)\le ah(n)$ for all large $n$ is $R$-admissible after some time and satisfies $V(\xi_n)\ge bh(n)$ for all large $n$,
+\end{itemize}
+and, for $p_*>1$, the block condition
+\begin{itemize}
+\item[$(\mathrm B)$] for every $\kappa>0$, every clock of Lemma~\ref{lem:clock}, every $d<m$ and every $p'<p_*$,
+\[
+ \Ph\Big(\sum_{\ell=r_i}^{r_{i+1}-1}\xi_\ell\le dk_i,\ M_\ell\in R_\ell\text{ for }r_i\le\ell<r_{i+1}\Big)\le k_i^{1-p'}\quad\text{for all large }i.
+\]
+\end{itemize}
+
+\begin{proposition}\label{prop:floor}
+Let $a>0$, $b<a$, $p_*>1$, and let $R$ satisfy $(\mathrm A_b)$ and $(\mathrm B)$. Then $(\mathrm A_c)$ holds for every $c<m(p_*-1)/(t(a-b))$.
+\end{proposition}
+
+\begin{proof}
+We may assume $c>b$. Choose $p'\in(1,p_*)$ with $tc(a-b)<m(p'-1)$, then $\kappa>(a-b)/m$ with $tc\kappa<p'-1$, then $d$ with $(a-b)/\kappa<d<m$, and use the clock of Lemma~\ref{lem:clock} with this $\kappa$ and any admissible $r_0$. By Lemma~\ref{lem:clock}(i),
+\[
+ aH_{i+1}-bH_i=(a-b)H_i+a(H_{i+1}-H_i)\le(a-b)H_i+2a\kappa\log H_i\le d(\kappa H_i-1)\le dk_i
+\]
+for $i\ge i_1$, and by $(\mathrm B)$ there is $i_2\ge i_1$ such that the probability in $(\mathrm B)$ is at most $k_i^{1-p'}$ for $i\ge i_2$.
+
+For integers $T\ge0$ and $n\ge2$ let $N_{T,n}$ be the number of particles $u$ with $|u|=n$ that are $R$-admissible after $T$, satisfy $bh(r_i)\le V(u_{r_i})\le ah(r_i)$ for every $i$ with $T\le r_i\le n$, and have $V(u)<ch(n)$. Let $I(n)=\max\{i:r_i\le n\}$ and $i_T=\min\{i\ge i_2:r_i\ge T\}$. For $i_T\le i<I(n)$ the block $[r_i,r_{i+1}]$ lies in $[T,n]$, and for a particle counted by $N_{T,n}$ the increment over it is $V(u_{r_{i+1}})-V(u_{r_i})\le aH_{i+1}-bH_i\le dk_i$ while its marks in the block lie in $R$. By Lemma~\ref{lem:mto}, bounding $e^{tS_n}\le e^{tch(n)}$ on the event counted and using the independence of the marks under $\Ph$,
+\[
+ \E N_{T,n}\le e^{tch(n)}\prod_{i=i_T}^{I(n)-1}k_i^{1-p'}=\exp\Big(tch(n)-(p'-1)\sum_{i=i_T}^{I(n)-1}\log k_i\Big).
+\]
+Since $\log H_i+\log(\kappa/2)\le\log k_i\le\log H_i+\log\kappa$ for large $i$, Lemma~\ref{lem:clock}(ii)--(iv) give $\sum_{i=i_T}^{I(n)-1}\log k_i=(1/\kappa+o(1))h(n)$ as $n\to\infty$, with $T$ fixed. Hence $\E N_{T,n}\le\exp(-((p'-1)/\kappa-tc+o(1))h(n))$, which is summable in $n$ because $(p'-1)/\kappa>tc$ and $h(n)/\log n\to\infty$. By the Borel--Cantelli lemma, almost surely $N_{T,n}=0$ for all large $n$, simultaneously for all $T\in\N$.
+
+Now let $\xi$ be an infinite ray with $V(\xi_n)\le ah(n)$ for all large $n$. By $(\mathrm A_b)$ there is $T$ such that $\xi$ is $R$-admissible after $T$ and $bh(n)\le V(\xi_n)\le ah(n)$ for $n\ge T$. If $V(\xi_n)<ch(n)$ for infinitely many $n$, then $\xi_n$ is counted by $N_{T,n}$ for infinitely many $n$, which has probability zero. This proves $(\mathrm A_c)$.
+\end{proof}
+
+\begin{proposition}\label{prop:iterate}
+Let $a>0$, $p_*>1$ with $a^2<4m(p_*-1)/t$, and let $R$ satisfy $(\mathrm B)$ and $(\mathrm A_{b_0})$ for some $b_0<a$. Then almost surely every infinite ray satisfies $\limsup_nV(\xi_n)/h(n)\ge a$.
+\end{proposition}
+
+\begin{proof}
+Choose $D$ with $a^2/4<D<m(p_*-1)/t$ and define $b_{j+1}=D/(a-b_j)$ as long as $b_j<a$. Since $b(a-b)\le a^2/4$ for every real $b$, $b_{j+1}-b_j=(D-b_j(a-b_j))/(a-b_j)>0$; so the sequence increases, $a-b_j\le a-b_0$, and every increment is at least $(D-a^2/4)/(a-b_0)$. Hence there is a first $J$ with $D/(a-b_J)\ge a$. For $j<J$, Proposition~\ref{prop:floor} turns $(\mathrm A_{b_j})$ into $(\mathrm A_{b_{j+1}})$, because $D/(a-b_j)<m(p_*-1)/(t(a-b_j))$. At $j=J$ the bound of Proposition~\ref{prop:floor} satisfies $m(p_*-1)/(t(a-b_J))>D/(a-b_J)\ge a$, so $(\mathrm A_{c})$ holds for some $c>a$. A ray with $V(\xi_n)\le ah(n)$ for all large $n$ would then also satisfy $V(\xi_n)\ge ch(n)>ah(n)$ for all large $n$; so there is no such ray. A ray with $\limsup_nV(\xi_n)/h(n)<a$ would be one.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Take the trivial restriction and $p_*=p$. Condition $(\mathrm B)$ holds by Lemma~\ref{lem:bigjump}, since $Ck^{1-p}(\log k)^{2p}\le k^{1-p'}$ for large $k$ when $p'<p$. For $(\mathrm A_{-1})$: $W_n=\sum_{|u|=n}e^{-tV(u)}$ is a nonnegative martingale, so $\sup_nW_n<\infty$ almost surely, and $e^{-tV(u)}\le W_{|u|}$ shows that $\inf_{u\in\T}V(u)>-\infty$; hence every infinite ray has $V(\xi_n)\ge-h(n)$ for all large $n$. By Proposition~\ref{prop:iterate}, for every $a<2\sqrt{m(p-1)/t}$ almost surely every infinite ray has $\limsup_nV(\xi_n)/h(n)\ge a$, so $a_1\ge a$.
+\end{proof}
+
+\begin{remark}\label{rem:floor}
+Proposition~\ref{prop:floor} applied once with $b=0$ gives $(\mathrm A_c)$ for $c<m(p-1)/(ta)$, which excludes all rays below the ceiling $a$ only when $a^2<m(p-1)/t$; this is the bound $\sqrt{m(\alpha_1-1)/t}$ implicit in~\cite[Section~6.1]{AHS}. The iteration doubles it. When $D\le a^2/4$ the map $b\mapsto D/(a-b)$ has the fixed point $(a-\sqrt{a^2-4D})/2<a$ and the floors stall below the ceiling, which is why $a^2/4=m(p-1)/t$ is the limit of the method. The program \nolinkurl{code/kappa_floor.py} runs the iteration from $b_0=0$: for $a=2$ and $D=1.01$ the floor passes the ceiling after $30$ steps, for $D=1.1$ after $9$, and for $D=0.99$ it converges to the fixed point $0.9$ (output in \nolinkurl{data/kappa_floor.txt}).
+\end{remark}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Drop rules}
+A drop rule assigns, measurably, to each family $\aleph$ a set $\mathcal D(\aleph)$ of labels of its children, all with the same displacement $x_{\mathcal D}(\aleph)<0$, such that $\#\mathcal D(\aleph)\le1+|x_{\mathcal D}(\aleph)|$ (the set may be empty). It has exponent $q'>2$ if for all $0<c'<C'$ and $c_0>0$ there are $c_1>0$ and $H_*$ such that for all $H\ge H_*$ and all $c'H\le L<U\le C'H$ with $U-L\ge c_0H$,
+\begin{equation}\label{eq:dropmass}
+ \E\Big[\sum_{i\in\mathcal D(\aleph)}e^{-tX_i}\mathbf 1_{\{L\le-X_i\le U\}}\Big]\ge c_1H^{1-q'} .
+\end{equation}
+The least-child rule lets $\mathcal D(\aleph)$ be the label of the child with the smallest displacement, ties broken by the smallest label, when that displacement is negative, and $\mathcal D(\aleph)=\varnothing$ otherwise.
+
+\begin{lemma}\label{lem:leastchild}
+If $\vartheta(y)\ge e^{-ty}y^{-q}$ for all large $y$, the least-child rule has exponent $q$.
+\end{lemma}
+
+\begin{proof}
+With $Y$ as in the proof of Lemma~\ref{lem:gap}, the left side of~\eqref{eq:dropmass} is $\E[e^{tY};L\le Y\le U]$. Let $M=(L+U)/2$. Since $e^{tY}-e^{tL}=\int_L^Yte^{ts}\,ds$ on $\{Y\ge L\}$, Fubini's theorem gives
+\[
+ \E[e^{tY};L\le Y\le U]\ge\int_L^Ute^{ts}\,\Pb(s<Y\le U)\,ds\ge\int_L^Mte^{ts}\big(\vartheta(s+1)-\vartheta(U)\big)\,ds ,
+\]
+using $\Pb(Y>s)\ge\vartheta(s+1)$ and $\Pb(Y>U)\le\vartheta(U)$. If $Y\ge U$ then $\Sigma\ge e^{tY}\ge e^{tU}$, so $\vartheta(U)\le\Pb(\Sigma\ge e^{tU})\le e^{-tU}$. Hence, for $H$ large,
+\[
+ \E[e^{tY};L\le Y\le U]\ge te^{-t}(M-L)(M+1)^{-q}-\int_L^Mte^{-t(U-s)}\,ds\ge te^{-t}\frac{c_0H}{2}(C'H+1)^{-q}-e^{-tc_0H/2},
+\]
+which is at least $c_1H^{1-q}$ for large $H$. The argument uses intervals, not densities, so it covers lattice laws and atoms.
+\end{proof}
+
+\begin{remark}\label{rem:lcnum}
+For the Poisson lattice law of Example~\ref{ex:lattice} ($t=1$, $\vartheta(y)$ of order $e^{-y}y^{-3}$), the program \nolinkurl{code/least_child_mass.py} computes $L^2\,\E[e^{Y};L\le Y\le2L]=0.3689,\ 0.3734,\ 0.3747$ at $L=50,200,1000$, approaching $L^2\int_L^{2L}s^{-3}\,ds=3/8$: the mass of a drop window of length of order $H$ is of order $H^{1-q}$ with $q=3$ (output in \nolinkurl{data/least_child_mass.txt}).
+\end{remark}
+
+\begin{proposition}\label{prop:upper}
+Assume (H1'), $\int|x|\,\nu(dx)<\infty$, $\E[\Sigma\log_+\Sigma]<\infty$, and that $\mathcal D$ is a drop rule with exponent $q'>2$. Then for every $a>2\sqrt{m(q'-2)/t}$, with positive probability there is an infinite ray with $\limsup_nV(\xi_n)/h(n)<a$.
+\end{proposition}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:gap}, $q>2$; by Lemma~\ref{lem:leastchild} and Proposition~\ref{prop:upper}, for every $a>2\sqrt{m(q-2)/t}$ the event $\{\Theta<a\}$, where $\Theta=\inf_\xi\limsup_nV(\xi_n)/h(n)$, has positive probability, and it is contained in $\mathcal S$. The event $\{\Theta\ge a\}$ is inherited (since $h(n+1)/h(n)\to1$, $\Theta=\inf_{|u|=1}\Theta^{(u)}$, where $\Theta^{(u)}$ is defined as $\Theta$ for the branching random walk indexed by the subtree rooted at $u$), so $\Pb^*(\Theta\ge a)\in\{0,1\}$ by the argument of~\cite[Proposition~5.6]{LP16}, which uses only that the subtrees rooted at the children of the root are independent and identically distributed given their number, and applies to marked trees with possibly infinite offspring; see also~\cite[Section~6]{AHS}. Since $\Pb^*(\Theta<a)>0$, we get $\Pb^*(\Theta\ge a)=0$, that is $a_1<a$.
+\end{proof}
+
+The rest of this section proves Proposition~\ref{prop:upper}. Fix $a>2\sqrt{m(q'-2)/t}$. Since $\min_{\kappa>0}\big(m\kappa+(q'-2)/(t\kappa)\big)=2\sqrt{m(q'-2)/t}<a$, there are $\kappa,b>0$ with
+\begin{equation}\label{eq:kb}
+ tb>\frac{q'-2}{\kappa},\qquad b+m\kappa<a,
+\end{equation}
+and then $\delta,\rho>0$ and $\varepsilon\in(0,1/2)$ with
+\begin{equation}\label{eq:params}
+ t(b-4\delta)>\frac{q'-2}{\kappa}+\rho,\qquad b+m\kappa+4\delta<a,\qquad \delta<\frac{m\kappa}{20},\qquad \rho<\frac{tm\kappa}2,\qquad m\kappa\varepsilon<\frac\delta2 .
+\end{equation}
+Use the clock of Lemma~\ref{lem:clock} with this $\kappa$ and an $r_0$ to be chosen large. Let $J_i=[(b-\delta)H_i,(b+\delta)H_i]$, $F_i=(b-4\delta)H_i$ and $G_i=(b+m\kappa+4\delta)H_i$.
+
+\subsection{Legal blocks}
+Consider a particle $w$ at position $x$ and a path $w=w^0,w^1,\dots,w^k=u$ of descendants with $k=k_i$. Step $l$, from $w^{l-1}$ to $w^l$, is ordinary if $\Sigma_{w^{l-1}}\le e^{\rho H_i}$; it is a drop if $\Sigma_{w^{l-1}}>e^{\rho H_i}$, the label of $w^l$ lies in $\mathcal D(\aleph_{w^{l-1}})$ and $V(w^l)-V(w^{l-1})\in[-2m\kappa H_i,-m\kappa H_i/2]$. A path of $k'\le k_i$ steps is feasible in block $i$ if every step is ordinary or a drop, there is at most one drop, a drop occurs only at a step $l\ge(1-\varepsilon)k_i$, and $V(w^l)\in[F_i,G_i]$ for $0\le l\le k'$. The path is legal in block $i$ if it is feasible, has $k_i$ steps and exactly one drop, and $V(u)\in J_{i+1}$. Let
+\[
+ p_i(x)=\E_x\Big[\sum_{u\ \mathrm{legal}}e^{-t(V(u)-x)}\Big],
+\]
+where under $\E_x$ the process starts from one particle at $x$. Since $\E\Sigma=1$, $p_i(x)\le1$.
+
+\begin{lemma}\label{lem:ordinary}
+$\eta(H):=\Ph(\Sigma(\aleph)>e^{\rho H})=\E[\Sigma;\Sigma>e^{\rho H}]=o(1/H)$ as $H\to\infty$.
+\end{lemma}
+
+\begin{proof}
+On $\{\Sigma>e^{\rho H}\}$ we have $\log\Sigma>\rho H$, so $\eta(H)\le\E[\Sigma\log_+\Sigma;\Sigma>e^{\rho H}]/(\rho H)$, and the expectation tends to $0$ by dominated convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+There are $c>0$ and $H_\dagger$ such that $p_i(x)\ge cH_i^{2-q'}$ whenever $H_i\ge H_\dagger$ and $x\in J_i$.
+\end{lemma}
+
+\begin{proof}
+Write $H=H_i$ and $k=k_i$. Whether a path is legal depends only on its starting position and its marks, so by Lemma~\ref{lem:mto} and translation invariance $p_i(x)$ is the $\Ph$-probability that the marks $M_0,\dots,M_{k-1}$, started from $x$, form a legal path. Fix a step $l_*$ with $(1-\varepsilon)k\le l_*\le k$, let $S'_0=0,S'_1,\dots,S'_{k-1}$ be the partial sums of the displacements of the other $k-1$ steps in their order, put $y_x=x+m(k-1)-bH_{i+1}$ and $I(x)=[y_x-\delta H/4,\,y_x+\delta H/4]$. Let $\mathcal G$ be the event that every step other than $l_*$ is ordinary and $\max_{j\le k-1}|S'_j-mj|\le\delta H/8$, and $\mathcal E$ the event that step $l_*$ is a drop with displacement in $-I(x)$.
+
+The events $\mathcal G$ and $\mathcal E$ depend on disjoint sets of independent marks, so $\Ph(\mathcal G\cap\mathcal E)=\Ph(\mathcal G)\Ph(\mathcal E)$. Under $\Ph$ the displacements of the other steps are i.i.d.\ with law $\nu$, so by the strong law of large numbers $\max_{j\le k}|S'_j-mj|/k\to0$ in probability; since $\delta H/8\ge\delta k/(8\kappa)$ and by Lemma~\ref{lem:ordinary}, $\Ph(\mathcal G)\ge1-o(1)-(k-1)\eta(H)=1-o(1)$, uniformly in $x$ and $l_*$.
+
+Next, $m(k-1)\in[m\kappa H-2m,m\kappa H]$ and $bH\le bH_{i+1}\le bH+2b\kappa\log H$ by Lemma~\ref{lem:clock}(i), so $y_x\in[(m\kappa-\delta)H-O(\log H),(m\kappa+\delta)H]$ and, as $\delta<m\kappa/20$, $I(x)\subset[m\kappa H/2,2m\kappa H]$ for large $H$. A child of displacement at most $-m\kappa H/2$ has $e^{-tX}\ge e^{tm\kappa H/2}>e^{\rho H}$ because $\rho<tm\kappa/2$, so its family has $\Sigma>e^{\rho H}$ automatically. Therefore $\Ph(\mathcal E)$ is the left side of~\eqref{eq:dropmass} with $[L,U]=I(x)$, and $\Ph(\mathcal E)\ge c_1H^{1-q'}$ with the constants for $c'=m\kappa/2$, $C'=2m\kappa$, $c_0=\delta/2$.
+
+On $\mathcal G\cap\mathcal E$ the path is legal. It has exactly one drop, at step $l_*\ge(1-\varepsilon)k$, since ordinary steps are not drops. Let $Y\in I(x)$ be the size of the drop. Before the drop the position after $j$ steps is $x+S'_j\in[(b-\delta)H-\delta H/8,\,(b+\delta)H+m\kappa H+\delta H/8]\subset[F_i,G_i]$. The final position is $x+S'_{k-1}-Y$, which differs from $x+m(k-1)-y_x=bH_{i+1}$ by at most $\delta H/8+\delta H/4$, so it lies in $J_{i+1}$. After step $l\ge l_*$ the position equals the final position minus the sum of the $k-l\le\varepsilon k$ displacements that follow, and that sum lies within $\delta H/4$ of $m(k-l)\le m\varepsilon\kappa H<\delta H/2$. Hence these positions lie in $[bH_{i+1}-9\delta H/8,\,bH_{i+1}+5\delta H/8]\subset[F_i,G_i]$ for large $H$, since $bH_{i+1}=bH+o(H)$.
+
+Different choices of $l_*$ give disjoint events, and there are at least $\varepsilon k-1\ge\varepsilon\kappa H/2$ of them for large $H$. Hence $p_i(x)\ge(\varepsilon\kappa H/2)\cdot\frac12\cdot c_1H^{1-q'}$ for large $H$.
+\end{proof}
+
+\subsection{The normalized sawtooth tree}
+Choose $r_0$ so large that $H_0\ge H_\dagger$, that $L_i:=c^{-1}H_i^{q'-2}\ge1$ and $1+2m\kappa H_i\le e^{\rho H_i}$ for all $i\ge0$, and that the estimate $bH_{i+1}\le bH_i+2b\kappa\log H_i$ of Lemma~\ref{lem:clock}(i) holds for all $i\ge0$. Start the process from one particle at $x_0=bH_0\in J_0$ and say that a particle $u$ is at virtual generation $r_0+|u|$; in this subsection positions include the shift $x_0$. A particle $u$ at virtual generation $r_j$ is legal if, for every $i<j$, the path from its ancestor $u^{(i)}$ at virtual generation $r_i$ to $u^{(i+1)}$ is legal in block $i$; then $V(u^{(i)})\in J_i$ for all $i\le j$. Put
+\[
+ D_j(u)=\prod_{i<j}p_i\big(V(u^{(i)})\big)^{-1},\qquad Z_j=\sum_{u\text{ legal at }r_j}e^{-t(V(u)-x_0)}D_j(u),\qquad A_i=\prod_{l<i}L_l .
+\]
+By Lemma~\ref{lem:block}, $1\le D_i\le A_i$, and by Lemma~\ref{lem:clock}(ii),(iii), $\log A_i=\sum_{l<i}\big((q'-2)\log H_l-\log c\big)=\big((q'-2)/\kappa+o(1)\big)H_i$.
+
+Let $\mathcal G_j$ be the $\sigma$-field generated by the particles up to virtual generation $r_j$.
+
+\begin{lemma}\label{lem:second}
+$\E[Z_{j+1}\mid\mathcal G_j]=Z_j$ for $j\ge0$, so $\E Z_j=1$. Moreover $\sup_j\E Z_j^2<\infty$.
+\end{lemma}
+
+\begin{proof}
+Given $\mathcal G_j$, the legal descendants of a legal $u$ at $r_j$ form the legal set of block $j$ started from $V(u)\in J_j$, so the branching property and the definition of $p_j$ give
+\[
+ \E[Z_{j+1}\mid\mathcal G_j]=\sum_ue^{-t(V(u)-x_0)}D_j(u)\,p_j(V(u))^{-1}p_j(V(u))=Z_j .
+\]
+
+For the second moment write $M(u)=e^{-t(V(u)-x_0)}D_j(u)$. For the diagonal, $V(u)\ge(b-\delta)H_j$ gives $\E\sum_uM(u)^2\le A_je^{-t((b-\delta)H_j-x_0)}\E Z_j$, which tends to $0$ because $t(b-\delta)>(q'-2)/\kappa$. For two distinct legal particles $u,v$ at $r_j$ let $w$ be their last common ancestor, at virtual generation $g$ with $r_i\le g<r_{i+1}$ for some $i<j$, at position $z$, and let $u',v'$ be the distinct children of $w$ on the way to $u$ and $v$. The path from $w^{(i)}$ to $w$ is feasible in block $i$, so $z\in[F_i,G_i]$. Put $\omega(w)=e^{-t(z-x_0)}D_i(w)$, where $D_i(w)$ is computed from the ancestors of $w$ at $r_0,\dots,r_{i-1}$.
+
+Let $u'$ be a child of $w$, with displacement $X_{u'}$. Conditioning successively on $\mathcal G_{j-1},\dots,\mathcal G_{i+1}$ and using the martingale identity of the first paragraph, the conditional expectation, given the process up to virtual generation $g+1$, of $\sum M(u)$ over legal $u\ge u'$ at $r_j$ equals the same conditional expectation of $\sum e^{-t(V(u'')-x_0)}D_{i+1}(u'')$ over legal $u''\ge u'$ at $r_{i+1}$. Since $D_{i+1}(u'')=D_i(w)p_i(V(w^{(i)}))^{-1}\le D_i(w)L_i$, since legality requires the step from $w$ to $u'$ to keep the path feasible, and since $\E\Sigma=1$, this is at most
+\[
+ \omega(w)L_ie^{-tX_{u'}}\mathbf 1\{w\to u'\ \text{feasible}\}.
+\]
+Given the process up to generation $g+1$, the subtrees of distinct children are independent. Hence the contribution of the pairs with last common ancestor $w$, given the process up to generation $g$, is at most $\omega(w)^2L_i^2\,\E[Q_w]$, where $Q_w=\sum_{u'\ne v'}e^{-tX_{u'}-tX_{v'}}$ over ordered pairs of distinct feasible children and the expectation is over the family of $w$. If $\Sigma_w\le e^{\rho H_i}$, then $Q_w\le\Sigma_w^2\le e^{\rho H_i}\Sigma_w$. If $\Sigma_w>e^{\rho H_i}$, a feasible step from $w$ is a drop, so the feasible children belong to $\mathcal D(\aleph_w)$ and share a displacement $x_{\mathcal D}\in[-2m\kappa H_i,-m\kappa H_i/2]$ with $z+x_{\mathcal D}\ge F_i$; their number $N$ is at most $1+2m\kappa H_i\le e^{\rho H_i}$, and
+\[
+ Q_w\le\big(Ne^{-tx_{\mathcal D}}\big)^2\le e^{\rho H_i}e^{t(z-F_i)}\,Ne^{-tx_{\mathcal D}}\le e^{\rho H_i}e^{t(z-F_i)}\Sigma_w .
+\]
+In both cases $Q_w\le e^{\rho H_i}e^{t(z-F_i)}\Sigma_w$, so $\E[Q_w]$ is at most $e^{\rho H_i}e^{t(z-F_i)}$. Since $\omega(w)e^{t(z-F_i)}=D_i(w)e^{-t(F_i-x_0)}\le A_ie^{-t(F_i-x_0)}$, the contribution of $w$ is at most $\omega(w)L_i^2A_ie^{\rho H_i-t(F_i-x_0)}$.
+
+Finally, $\E\sum_w\omega(w)\le1$, the sum running over the feasible particles at virtual generation $g$: dropping all constraints after virtual generation $r_i$ and using $\E\Sigma=1$, it is at most $\E Z_i=1$. Summing over the $k_i\le\kappa H_i$ generations of each block and over $i$,
+\[
+ \E\sum_{u\ne v}M(u)M(v)\le e^{tx_0}\sum_{i\ge0}\kappa H_iL_i^2A_i\,e^{(\rho-t(b-4\delta))H_i}=e^{tx_0}\sum_{i\ge0}\exp\Big(\Big(\frac{q'-2}\kappa+\rho-t(b-4\delta)+o(1)\Big)H_i\Big),
+\]
+which is finite by~\eqref{eq:params}, because $H_i\ge i$ for large $i$. The bound does not depend on $j$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+By Cauchy--Schwarz, $\Pb(Z_j>0)\ge(\E Z_j)^2/\E Z_j^2\ge1/\sup_l\E Z_l^2>0$. A legal particle at $r_{j+1}$ has a legal ancestor at $r_j$, so the events $\{Z_j>0\}$ decrease and their intersection has positive probability. On it, let $\T'$ be the set of particles that are ancestors of a legal particle at some $r_j$. It is an infinite subtree containing the root. It is locally finite: a child in $\T'$ of a particle $w$ at virtual generation $g\in[r_i,r_{i+1})$ has displacement at most $G_i-V(w)$, and $w$ has at most $e^{t(G_i-V(w))}\Sigma_w<\infty$ such children. By K\"onig's lemma $\T'$ contains an infinite ray $\xi$. For each $j$, $\xi$ at virtual generation $r_j$ is an ancestor of a legal particle and is therefore legal, so all positions of $\xi$ in block $i$ are at most $G_i=(b+m\kappa+4\delta)H_i$, and $H_i\le h(r_0+n)$ in block $i$. Removing the shift $x_0$ and using $h(r_0+n)/h(n)\to1$, $\limsup_nV(\xi_n)/h(n)\le b+m\kappa+4\delta<a$.
+\end{proof}
+
+\begin{remark}\label{rem:llogl}
+The second moment argument uses only a truncated pair sum: the family of a drop may have $\E[\Sigma^2]=\infty$. The hypothesis $\E[\Sigma\log_+\Sigma]<\infty$ enters only through Lemma~\ref{lem:ordinary}, which is used only for the bound $\Ph(\mathcal G)\ge1-o(1)$ in the proof of Lemma~\ref{lem:block}, and the zero-one argument of~\cite[Section~6]{AHS} uses no moment condition. That proof needs only $\E[\Sigma;\Sigma>x]=O(1/\log x)$, that is $\eta(H)=O(1/H)$: the $k_i-1$ steps other than $l_*$ are independent, so $\Ph(\mathcal G)\ge(1-\eta(H_i))^{k_i-1}(1-o(1))$ stays bounded below, and the weak law of large numbers for these steps, conditioned to be ordinary, holds because their laws are dominated by $\nu/(1-\eta(H_i))$ and their means tend to $m$. This changes only the constant $c$ in Lemma~\ref{lem:block}. So Theorem~\ref{thm:main}, including the existence of $a_1$, remains true when the third condition in~\eqref{eq:hyp} is replaced by $\E[\Sigma;\Sigma>x]=O(1/\log x)$.
+\end{remark}
+
+\section{Examples and optimality}\label{sec:examples}
+
+\begin{proof}[Proof of Corollary~\ref{cor:value}]
+Apply Theorem~\ref{thm:main} with $p\in(1,\beta)$, $p\uparrow\beta$, and $q\downarrow\beta+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:poisson}
+Let $t,m>0$ and let $\Upsilon\ge1$ be a random variable with $\E \Upsilon<\infty$ and $\E e^{\epsilon \Upsilon}=\infty$ for every $\epsilon>0$. Put $d=(4m+\E \Upsilon)/3$, $\nu=\frac34\delta_d+\frac14\mathcal L(-\Upsilon)$, and let $\aleph$ be a Poisson point process with intensity $\mu(dx)=e^{tx}\nu(dx)$. Then
+\begin{enumerate}
+\item[(i)] (H1') holds with $t^*=t$, the tilted law is $\nu$, and its mean is $m$;
+\item[(ii)] $\E[\sum_{|u|=1}e^{-tV(u)}|V(u)|^\alpha]=\int|x|^\alpha\nu(dx)$, which is finite if and only if $\E \Upsilon^\alpha<\infty$;
+\item[(iii)] $\vartheta(y)\ge\frac18e^{-t(y+1)}\Pb(y\le \Upsilon\le y+1)$ for $y\ge1$;
+\item[(iv)] $\E[\Sigma\log_+\Sigma]<\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The mean of $\nu$ is $\frac34d-\frac14\E \Upsilon=m$. The total intensity $\mu(\R)=\E_\nu e^{tX}$ is finite and at least $e^{tm}>1$ by Jensen's inequality. For $s>0$, $\int e^{-sx}\mu(dx)=\E_\nu e^{(t-s)X}$; it equals $1$ at $s=t$, exceeds $e^{(t-s)m}>1$ for $s<t$, and is infinite for $s>t$ because $\E e^{(s-t)\Upsilon}=\infty$. So $t$ is the smallest root of $\varphi$, $\int xe^{-tx}\mu(dx)=m>0$ and $\mu((-\infty,0))>0$. (ii) is Campbell's formula. (iii) The number of children below $-y$ is Poisson with mean $I(y)=\frac14\E[e^{-t\Upsilon};\Upsilon\ge y]\le\frac14$, so $\vartheta(y)=1-e^{-I(y)}\ge I(y)/2\ge\frac18e^{-t(y+1)}\Pb(y\le \Upsilon\le y+1)$. (iv) For $N\ge1$ positive numbers $w_j$ with sum $W$, the inequality $-\sum_j(w_j/W)\log(w_j/W)\le\log N$ gives $W\log_+W\le\sum_jw_j\log_+w_j+W\log N$. With $w_j=e^{-tX_j}$ for the $N$ children, $\E\sum_jw_j\log_+w_j=t\int x^-\nu(dx)<\infty$. Given $N$, the children are i.i.d.\ with law $\mu/\mu(\R)$, so $\E[\Sigma\mid N]=N/\mu(\R)$ and $\E[\Sigma\log N;N\ge1]=\E[N\log N]/\mu(\R)<\infty$.
+\end{proof}
+
+For example, if $\beta>1$ and $\Upsilon$ has, for large $y$, a density $y^{-\beta-1}\ell(y)$ with $\ell$ slowly varying, then $\E \Upsilon^p<\infty$ for $p<\beta$, and by the uniform convergence theorem for slowly varying functions $\Pb(y\le \Upsilon\le y+1)\ge\frac12(y+1)^{-\beta-1}\ell(y)$ for large $y$. Since $\ell(y)\ge y^{-\epsilon}$ eventually for every $\epsilon>0$, Lemma~\ref{lem:poisson} shows that the hypotheses of Theorem~A and of Corollary~\ref{cor:value} hold, and $a_1=2\sqrt{m(\beta-1)/t}$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+If $\alpha_2\le\alpha_1+1$ no law satisfies the hypotheses, by Lemma~\ref{lem:gap} with $p=\alpha_1$, $q=\alpha_2$. Let $\alpha_2>\alpha_1+1$. By Theorem~\ref{thm:main} every value lies in the interval. Conversely we use Lemma~\ref{lem:poisson} with three choices of the tail $G(y)=\Pb(\Upsilon>y)$; in each case $\E \Upsilon<\infty$, $\E e^{\epsilon \Upsilon}=\infty$ and $G$ is continuous and decreasing, so $\Pb(y\le \Upsilon\le y+1)\ge\min_{[y,y+1]}(-G')$.
+
+For $\beta\in(\alpha_1,\alpha_2-1)$ let $G(y)=y^{-\beta}$ on $[1,\infty)$. Then $\E \Upsilon^\alpha<\infty$ exactly for $\alpha<\beta$, in particular for $\alpha_1$, and $\vartheta(y)\ge c\,e^{-ty}y^{-\beta-1}$ by Lemma~\ref{lem:poisson}(iii); this is at least $e^{-ty}y^{-q}$ for large $y$ whenever $q>\beta+1$, in particular for $q=\alpha_2$. Corollary~\ref{cor:value} gives $a_1=2\sqrt{m(\beta-1)/t}$, which fills the open interval.
+
+For the left endpoint let $G(y)=(e/y)^{\alpha_1}(\log y)^{-2}$ for $y\ge e$ and $G=1$ on $[1,e)$. Then $\E \Upsilon^{\alpha_1}<\infty$, and $-G'(y)=e^{\alpha_1}y^{-\alpha_1-1}(\log y)^{-2}(\alpha_1+2/\log y)$, so $\vartheta(y)\ge c\,e^{-ty}y^{-\alpha_1-1}(\log y)^{-2}$, which exceeds $e^{-ty}y^{-q}$ for large $y$ for every $q>\alpha_1+1$, including $q=\alpha_2$. Corollary~\ref{cor:value} with $\beta=\alpha_1$ gives $a_1=2\sqrt{m(\alpha_1-1)/t}$.
+
+For the right endpoint let $\gamma=\alpha_2-1>\alpha_1$, $y_1=e^{2/\gamma}$, and $G(y)=(y_1/y)^\gamma(\log y/\log y_1)^2$ for $y\ge y_1$, $G=1$ on $[1,y_1)$. Then $-G'(y)=y_1^\gamma(\log y_1)^{-2}y^{-\gamma-1}\log y\,(\gamma\log y-2)>0$ for $y>y_1$, $\E \Upsilon^\alpha<\infty$ for every $\alpha<\gamma$, in particular for $\alpha_1$, and $\vartheta(y)\ge c\,e^{-ty}y^{-\gamma-1}(\log y)^2\ge e^{-ty}y^{-\alpha_2}$ for large $y$; the same bound gives $\vartheta(y)\ge e^{-ty}y^{-q}$ for every $q>\gamma+1$. Corollary~\ref{cor:value} with $\beta=\gamma$ gives $a_1=2\sqrt{m(\alpha_2-2)/t}$.
+\end{proof}
+
+\begin{remark}\label{rem:pareto}
+For the Pareto tail $G(y)=y^{-\beta}$ one has $\vartheta(y)\sim\frac\beta{4t}e^{-ty}y^{-\beta-1}$. The program \nolinkurl{code/pareto_poisson_tail.py} evaluates the product $\vartheta(y)e^{ty}y^{\beta+1}$ through the incomplete gamma function, computing $1-e^{-I}$ with \texttt{expm1} because the naive form underflows; at $y=5000$ it gives $0.37481$, $0.62456$, $0.18745$ and $1.4976$ for $(t,\beta)=(1,1.5),(1,2.5),(2,1.5),(0.5,3)$, against $\beta/(4t)=0.375$, $0.625$, $0.1875$, $1.5$ (output in \nolinkurl{data/pareto_poisson_tail.txt}).
+\end{remark}
+
+\begin{example}\label{ex:lattice}
+Let $t=m=1$, $\nu\{2\}=\frac34$ and $\nu\{-j\}=d_j=\frac1{j(j+1)(j+2)}$ for $j\ge1$, with Poisson offspring of intensity $e^x\nu(dx)$. This is Lemma~\ref{lem:poisson} with $\Pb(\Upsilon=j)=4d_j$, since $\sum_jd_j=\frac14$, $\sum_jjd_j=\frac12$, $\E \Upsilon=2$ and $d=2$. The left moments of $\nu$ are finite exactly below order $2$, and $\Pb(y\le \Upsilon\le y+1)\ge4d_{\lceil y\rceil}$ gives $\vartheta(y)\ge ce^{-y}y^{-3}$. Corollary~\ref{cor:value} with $\beta=2$ gives $a_1=2$. The program \nolinkurl{code/lattice_law.py} confirms $\sum_jd_j=1/4$, $\sum_jjd_j=1/2$, $\mu(\R)=\E_\nu e^X=5.6098$ and $\E_\nu e^{(1-s)X}>1$ at $s=0.5,0.9,0.99$, and finds $\vartheta(j)e^jj^3=1.5744$ at $j=1000$ and $1.5812$ at $j=10^4$, approaching $e/(e-1)=1.5820$ (output in \nolinkurl{data/lattice_law.txt}).
+\end{example}
+
+\section{Siblings at one site}\label{sec:siblings}
+
+Fix $s\in[0,1]$. For $j\ge1$ let
+\[
+ d_j=\frac1{j(j+1)(j+2)},\qquad \pi_j=\frac{e^{-j}d_j}j,\qquad K_j=\lfloor j^s\rfloor,\qquad L_j=2^{\lceil j^{3/2}\rceil},\qquad b_j=\frac{j-K_j}{L_j-K_j}.
+\]
+Under $P_s$ a family is built as follows. It has five or six children at $+2$, six with probability $3e^2/4-5\in(0,1)$. Independently, with probability $\pi_j$ it has an occupied site at $-j$, for one $j\ge1$, and with probability $1-\sum_j\pi_j>0$ it has no negative child. Given the site $-j$, there are $L_j$ children at $-j$ with probability $b_j$ (a large family) and $K_j$ children there otherwise (a small family). Since $1\le K_j\le j<L_j$, we have $b_j\in[0,1]$, the two cases are distinguished by the family itself, and the mean number of children at $-j$ given the site is $K_j+b_j(L_j-K_j)=j$.
+
+\begin{lemma}\label{lem:sibdata}
+The laws $P_s$ have the properties listed in Theorem~\ref{thm:siblings}, other than the value of $a_1$.
+\end{lemma}
+
+\begin{proof}
+The mean number of children at $+2$ is $3e^2/4$ and at $-j$ it is $\pi_jj$; neither depends on $s$, and since $K_j\ge1$ the set of occupied sites, $\{2\}$ or $\{2,-j\}$, and the lowest child, at $2$ or $-j$, have laws that do not depend on $s$. The tilted masses are $\frac34$ at $2$ and $e^j\pi_jj=d_j$ at $-j$, so $\nu$ is the law of Example~\ref{ex:lattice}, with $m=1$, left moments finite exactly below order $2$ and $\int|x|^{3/2}\nu(dx)<\infty$. As there, $\int e^{-x\sigma}\mu(dx)=\E_\nu e^{(1-\sigma)X}$ equals $1$ at $\sigma=1$, exceeds $1$ for $\sigma<1$ and is infinite for $\sigma>1$, so (H1') holds with $t^*=1$. Next, $\vartheta(y)=\sum_{j\ge\lceil y\rceil}\pi_j$ lies between $\pi_{\lceil y\rceil}\ge e^{-y-1}(y+1)^{-2}(y+2)^{-1}(y+3)^{-1}$ and $Ce^{-y}y^{-4}$; in particular $\vartheta(y)\ge e^{-y}y^{-5}$ for large $y$, and $\vartheta(y)\ge e^{-y}y^{-q}$ eventually exactly when $q>4$. Finally, $\Sigma=N_+e^{-2}+B$, where $N_+\in\{5,6\}$ and $B=Ne^j$ when $N$ children sit at $-j$. Since $x\log_+x$ is convex and nondecreasing, $\Sigma\log_+\Sigma\le A\log_+(2A)+B\log_+(2B)$ with $A=6e^{-2}$, and
+\[
+ \E[B\log_+(2B)]\le\sum_j\pi_j\E[Ne^j\mid j]\,(1+j+\log L_j)=\sum_jd_j(1+j+\log L_j)<\infty,
+\]
+since $N\le L_j$, $\E[N\mid j]=j$ and $\log L_j\le(j^{3/2}+1)\log2$. So Theorem~A applies with $\alpha_1=3/2$ and $\alpha_2=5$, and the best exponents in Theorem~\ref{thm:main} are $p\uparrow2$ and $q\downarrow4$, giving $[2,2\sqrt2]$.
+\end{proof}
+
+Let $\beta_s=3-s$. The tilted intensity of children in small families at $-j$ is
+\begin{equation}\label{eq:smallint}
+ e^j\pi_j(1-b_j)K_j=\frac{d_j(1-b_j)K_j}j ,
+\end{equation}
+which lies between $j^{-1-\beta_s}/24$ and $j^{-1-\beta_s}$ for $j\ge2$: indeed $j^s/2\le K_j\le j^s$, $j^{-3}/6\le d_j\le j^{-3}$, and $b_j\le j/(L_j-j)\le1/2$ because $L_j\ge3j$ for $j\ge2$.
+
+\begin{lemma}\label{lem:sibupper}
+Under $P_s$, $a_1\le2\sqrt{2-s}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D(\aleph)$ be the set of labels of the children at the negative site $-j$ if the family is small, and $\varnothing$ otherwise. All these children have displacement $-j$ and their number is $K_j\le j$, so $\mathcal D$ is a drop rule. For $c'H\le L<U\le C'H$ with $U-L\ge c_0H$, the left side of~\eqref{eq:dropmass} is the sum of~\eqref{eq:smallint} over the integers $j\in[L,U]$, at least $(c_0H-1)(C'H)^{-1-\beta_s}/24$; so $\mathcal D$ has exponent $q'=\beta_s+1=4-s>2$. Proposition~\ref{prop:upper} (its hypotheses hold by Lemma~\ref{lem:sibdata}) and the zero-one argument used in the proof of Theorem~\ref{thm:main} give $a_1\le2\sqrt{m(\beta_s-1)/t}=2\sqrt{2-s}$.
+\end{proof}
+
+In this proof the pairs of distinct children of a drop parent do occur; they are controlled by the bound on $Q_w$ in Lemma~\ref{lem:second}, which uses that siblings in $\mathcal D(\aleph)$ share one displacement and that their number is polynomial in $H$. Counting only one child per drop would lose the factor $K_j$ in~\eqref{eq:smallint} and give only $a_1\le2\sqrt2$.
+
+\begin{lemma}\label{lem:siblower}
+Under $P_s$, $a_1\ge2\sqrt{2-s}$.
+\end{lemma}
+
+\begin{proof}
+Fix $a<2\sqrt{2-s}$ (recall $t=m=1$). Let $R_\ell$ be the set of marks whose family is not a large family at a site $-j$ with $j>h(\ell)^{3/4}$. We check $(\mathrm A_{-1})$ and $(\mathrm B)$ with $p_*=\beta_s$ and apply Proposition~\ref{prop:iterate}; since $a^2<4(\beta_s-1)$, it gives $a_1\ge a$.
+
+For $(\mathrm A_{-1})$: the bound $V(\xi_n)\ge-h(n)$ eventually holds as in Section~\ref{sec:lower}. The probability that a family is large at a site $-j$ with $j>y$ is at most $\sum_{j>y}\pi_jb_j\le\sum_{j>y}2^{1-j^{3/2}}\le C2^{-y^{3/2}}$, because $\pi_jb_j\le e^{-j}/(L_j-j)\le2/L_j$. The expected number of particles $u$ in generation $n$ with $V(u)\le ah(n)$ is at most $e^{ah(n)}\E\sum_{|u|=n}e^{-V(u)}=e^{ah(n)}$, and their families are independent of $\Fc_n$. So the expected number of particles in generation $n$ below $ah(n)$ whose family violates $R_n$ is at most $Ce^{ah(n)}2^{-h(n)^{9/8}}$, which is summable in $n$. By the Borel--Cantelli lemma, almost surely a ray that stays below $ah(n)$ from some time on is $R$-admissible after some later time.
+
+For $(\mathrm B)$, fix a clock, $d<1$ and $p'<\beta_s$. In block $i$, $h(\ell)\le H_{i+1}\le2H_i\le4k_i/\kappa$ for large $i$, so under $R$ every large-family negative step of the block has size at most $(4k/\kappa)^{3/4}$, where $k=k_i$. Let $U_\ell=1-\xi_\ell$, so $\E U=0$ and $\E|U|^{3/2}<\infty$, and let $z_k=k/(\log k)^2$. On the event in $(\mathrm B)$, $\sum_\ell U_\ell\ge(1-d)k$ over the block. A step at $+2$ has $U=-1$ and a permitted large-family step has $U\le1+(4k/\kappa)^{3/4}\le z_k$ for large $k$. So either some small-family step has $U>z_k$, with probability at most $k\sum_{j\ge z_k-1}j^{-1-\beta_s}\le Ck z_k^{-\beta_s}$ by~\eqref{eq:smallint}, or $\sum_\ell\min(U_\ell,z_k)\ge(1-d)k$, with probability at most $2k^{-\beta_s}$ by Lemma~\ref{lem:chernoff} with $v=3/2$ and $D=\beta_s/(1-d)$. The total is $O(k^{1-\beta_s}(\log k)^{2\beta_s})\le k^{1-p'}$ for large $k$.
+\end{proof}
+
+Theorem~\ref{thm:siblings} follows from Lemmas~\ref{lem:sibdata}, \ref{lem:sibupper} and~\ref{lem:siblower}. The large families carry, for every $s$, the tilted mass that the small families lack, so the first moment of Section~\ref{sec:lower} sees the whole tail of $\nu$ and alone gives only $a_1\ge2$; the Borel--Cantelli step removes them because a large family at $-j$ occurs with probability at most $2^{1-j^{3/2}}$, far below the $e^{-ah(n)}$ that a ray below $ah(n)$ can afford.
+
+\begin{remark}\label{rem:sibnum}
+The program \nolinkurl{code/siblings_check.py} checks the arithmetic of the construction: $3e^2/4-5=0.5418$; $\sum_j\pi_j=0.0645$; for $s=0,\frac12,1$ and $j\le3000$, $b_j\in[0,1]$ and $K_j+b_j(L_j-K_j)=j$ in exact rational arithmetic; \eqref{eq:smallint} times $j^{1+\beta_s}$ stays in $[0.64,1]$ for $10\le j\le3000$; $\vartheta(y)e^yy^4\to e/(e-1)$; the partial sums of $\sum_jd_j(1+j+\log L_j)$ are $1.5705$, $1.6013$, $1.6109$ up to $j=10^3,10^4,10^5$; and the large-family probability beyond $H^{3/4}$ is below $2^{-H^{9/8}}$ at $H=16,64,256$ (output in \nolinkurl{data/siblings_check.txt}).
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Sibling counts.} Theorem~\ref{thm:siblings} shows that $a_1$ depends on the number $N$ of children at the negative site. Consider laws satisfying the hypotheses of Theorem~A in which each family has at most one occupied negative site, at $-Y$, carrying $N$ children. If $N\le e^{g(Y)}$ for a function $g(y)=o(y)$, the proof of Proposition~\ref{prop:upper} applies with the drop rule ``all children at the negative site'', since Lemma~\ref{lem:second} only needs $N\le e^{\rho H_i}$. If moreover this drop rule has exponent $q'$ for every $q'>\gamma+1$ and $\int(x^-)^p\nu(dx)<\infty$ for every $p<\gamma$, as when the tilted mass $\E[e^{t^*Y}N;Y\ge y]$ decays regularly with polynomial exponent $\gamma$, this and Theorem~\ref{thm:main} give $a_1=2\sqrt{m(\gamma-1)/t^*}$. If $N\le e^{cY}$ with $c<t^*$, the same argument, with drop steps restricted to sizes within $2\delta H_i$ of $m\kappa H_i$ and with $c(m\kappa+2\delta)<\rho<t^*(m\kappa-2\delta)$, gives $a_1\le2\sqrt{m(\gamma-1)(1+c/t^*)/t^*}$, where $\gamma$ is as above, with all siblings counted. Determine $a_1$ as a function of the joint law of $(Y,N)$ when $N$ grows exponentially. For the lower bound, the first moment in Proposition~\ref{prop:floor} counts all $N$ children of a family separately although they arise from a single rare event, and the only device we have for discarding families with large $N$, the Borel--Cantelli step in the proof of Lemma~\ref{lem:siblower}, needs their probability to be far smaller than $e^{-t^*ah(n)}$.
+
+\item \emph{Exponentially large families.} Replace $L_j=2^{\lceil j^{3/2}\rceil}$ in Section~\ref{sec:siblings} by $L_j=\max(3j,\lceil e^{cj}\rceil)$ with $c>0$. Lemma~\ref{lem:sibdata} still applies, and Theorem~\ref{thm:main} gives $a_1\ge2$. Lemma~\ref{lem:sibupper} gives $a_1\le2\sqrt{2-s}$. The proof of Proposition~\ref{prop:upper}, with the drop rule taking all children at the negative site, with drop steps restricted to sizes within $2\delta H_i$ of $\kappa H_i$ and with $c(\kappa+2\delta)<\rho<\kappa-2\delta$, also gives $a_1\le2\sqrt{1+c}$ for $c<1$, which is smaller than $2\sqrt{2-s}$ when $c<1-s$. Determine $a_1(s,c)$. The Borel--Cantelli step of Lemma~\ref{lem:siblower} excludes only large-family drops larger than about $ah(n)/(1+c)$.
+
+\item \emph{The critical ceiling.} Is there $\Pb^*$-almost surely an infinite ray with $\limsup_nV(\xi_n)/h(n)=a_1$, that is, is the infimum in Theorem~A attained? The complement of this event is inherited, so the event has $\Pb^*$-probability $0$ or $1$. Both proofs need strict slack: the first moment in Proposition~\ref{prop:floor} is summable only when $(p'-1)/\kappa>tc$ strictly, and the second moment bound needs the strict inequality $t(b-4\delta)>(q'-2)/\kappa+\rho$ of~\eqref{eq:params}. At $a=a_1$, even in the matched case of Corollary~\ref{cor:value}, the exponents are $o(h(n))$ and the outcome depends on lower-order terms that our estimates do not track, such as the factor $(\log k)^{2p}$ in Lemma~\ref{lem:bigjump} and the $o(1)$ in Lemma~\ref{lem:clock}(iii).
+
+\item \emph{Weaker integrability of $\Sigma$.} By Remark~\ref{rem:llogl}, Theorem~\ref{thm:main} holds when $\E[\Sigma;\Sigma>x]=O(1/\log x)$. Does it hold when $\E[\Sigma;\Sigma>x]\log x\to\infty$? If $\eta(H)$ is of order $(\log H)/H$, each block loses a factor $H^{-O(1)}$, which changes the exponent $q'-2$ in Lemma~\ref{lem:block}, so the sawtooth argument no longer gives the bound $2\sqrt{m(q-2)/t^*}$. The lower bound does not use this hypothesis.
+
+\item \emph{Stretched-exponential drops.} Chen and Hou~\cite[Theorem~1.5]{CH26} showed that
+\[
+ \inf_\xi\limsup_{n\to\infty}\frac{V(\xi_n)}{n^{1/(2-b)}}=a_*\in(0,\infty)
+\]
+on survival, without identifying $a_*$. Under the hypotheses of~\cite[Theorem~1.5]{CH26} (in particular $t^*=1$, displacements that are i.i.d.\ and independent of the number of children, and a tilted left density $\ell(y)|y|^ae^{-\lambda|y|^b}$ with $\ell$ tending to a positive constant and $b\in(0,1/2)$), determine $a_*$; in particular, is it a function of $\lambda$, $b$ and $m$ only? Our proofs stop at Lemmas~\ref{lem:bigjump} and~\ref{lem:leastchild}: there a drop of size of order $H$ costs only a power of $H$, which is what makes the block length $\kappa h(n)$, the sum of logarithms in Lemma~\ref{lem:clock}(iii) and the optimization in~\eqref{eq:kb} come out as they do. With stretched-exponential costs the block length, the clock and the variational problem all change, and the cost of a block is no longer a sum of logarithms.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of the numerical remarks are in the directory \nolinkurl{code/} that accompanies the source files of this paper, and their outputs are in \nolinkurl{data/}. They use Python with NumPy, SciPy and mpmath, run in a few seconds each, and do not estimate $a_1$; each checks one ingredient of the proofs or one constant of the examples.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main} and~\ref{thm:siblings}, Corollary~\ref{cor:value} and Proposition~\ref{prop:sharp} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and one of them observed that the endpoints in Proposition~\ref{prop:sharp} are attained. An agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The model, Theorem~A, its zero-one argument and Open Question~2 are due to A\"id\'ekon, Hu and Shi~\cite{AHS}, the many-to-one formula and its spine form to Biggins and Kyprianou~\cite{BK04}, Lyons~\cite{Lyo97} and the references in~\cite{Shi15}, and the one-big-jump principle to Nagaev~\cite{Nag79}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS}
+E.~A\"id\'ekon, Y.~Hu and Z.~Shi,
+\emph{Boundedness of discounted tree sums},
+Acta Math.\ Sin.\ (Engl.\ Ser.) \textbf{42} (2026), no.~6, 1639--1661. \url{https://doi.org/10.1007/s10114-026-4459-4}; arXiv:2409.01048v2 (theorem, section and question numbers refer to this version).
+
+\bibitem{BHM18}
+J.~Barral, Y.~Hu and T.~Madaule,
+\emph{The minimum of a branching random walk outside the boundary case},
+Bernoulli \textbf{24} (2018), 801--841. \url{https://doi.org/10.3150/15-BEJ784}; theorem numbers refer to arXiv:1406.6971v2.
+
+\bibitem{BK04}
+J.~D.~Biggins and A.~E.~Kyprianou,
+\emph{Measure change in multitype branching},
+Adv.\ in Appl.\ Probab.\ \textbf{36} (2004), 544--581. \url{https://doi.org/10.1239/aap/1086957585}
+
+\bibitem{CH26}
+X.~Chen and H.~Hou,
+\emph{Minimum and extremal process for a branching random walk outside the boundary case},
+preprint, 2026, arXiv:2601.07129v2.
+
+\bibitem{CHQ26}
+N.~Curien, X.~Hu and D.~Qian,
+\emph{Critical self-similar Markov trees},
+preprint, 2026, arXiv:2603.16408.
+
+\bibitem{DDS08}
+D.~Denisov, A.~B.~Dieker and V.~Shneer,
+\emph{Large deviations for random walks under subexponentiality: the big-jump domain},
+Ann.\ Probab.\ \textbf{36} (2008), 1946--1991. \url{https://doi.org/10.1214/07-AOP382}
+
+\bibitem{FZ10}
+M.~Fang and O.~Zeitouni,
+\emph{Consistent minimal displacement of branching random walks},
+Electron.\ Commun.\ Probab.\ \textbf{15} (2010), 106--118. \url{https://doi.org/10.1214/ECP.v15-1533}
+
+\bibitem{FHS12}
+G.~Faraud, Y.~Hu and Z.~Shi,
+\emph{Almost sure convergence for stochastically biased random walks on trees},
+Probab.\ Theory Related Fields \textbf{154} (2012), 621--660. \url{https://doi.org/10.1007/s00440-011-0379-y}; theorem numbers refer to arXiv:1003.5505v5.
+
+\bibitem{J12}
+B.~Jaffuel,
+\emph{The critical barrier for the survival of branching random walk with absorption},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{48} (2012), 989--1009. \url{https://doi.org/10.1214/11-AIHP453}; theorem numbers refer to arXiv:0911.2227v1.
+
+\bibitem{LP16}
+R.~Lyons and Y.~Peres,
+\emph{Probability on Trees and Networks},
+Cambridge University Press, 2016. \url{https://doi.org/10.1017/9781316672815}; proposition numbers refer to the online version at \url{https://rdlyons.pages.iu.edu/prbtree/}.
+
+\bibitem{Lyo97}
+R.~Lyons,
+\emph{A simple path to Biggins' martingale convergence for branching random walk},
+in: Classical and Modern Branching Processes, IMA Vol.\ Math.\ Appl.\ \textbf{84}, Springer, 1997, 217--221. \url{https://doi.org/10.1007/978-1-4612-1862-3_17}
+
+\bibitem{Nag79}
+S.~V.~Nagaev,
+\emph{Large deviations of sums of independent random variables},
+Ann.\ Probab.\ \textbf{7} (1979), 745--789. \url{https://doi.org/10.1214/aop/1176994938}
+
+\bibitem{Sam26}
+R.~J.~Samanta,
+\emph{A sharp phase transition for killed branching random walks with heavy-tailed displacements},
+preprint, 2026, arXiv:2609.32480.
+
+\bibitem{SR26}
+R.~J.~Samanta and R.~Roy,
+\emph{Extremal behaviour and geometry of surviving rays in killed branching random walks with heavy-tailed displacements},
+preprint, 2026, arXiv:2611.39653.
+
+\bibitem{Shi15}
+Z.~Shi,
+\emph{Branching Random Walks},
+Lecture Notes in Math.\ \textbf{2151}, Springer, 2015. \url{https://doi.org/10.1007/978-3-319-25372-5}
+
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{Ray local times of a branching random walk in the boundary case},
+preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24948378}.
+
+\bibitem{SB26}
+A.~Skiredj and I.~Berrada,
+\emph{Persistent occupation and critical marked sums on branching random walks},
+preprint, 2026, arXiv:2610.33897.
+
+\bibitem{Zha26}
+Z.~Zhang,
+\emph{Boundedness of discounted branching random walks via generic chaining},
+preprint, 2026, arXiv:2602.18919.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
