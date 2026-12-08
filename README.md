@@ -1,4 +1,4 @@
-# Explicit bounds for the sqrtnlog n ray-height constant of branching random walks with heavy-tailed tilted drops
+# Explicit bounds for the sqrt(n log n) ray-height constant of branching random walks with heavy-tailed tilted drops
 
 Yitzchak Shmalo
 
