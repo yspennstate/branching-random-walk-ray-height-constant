@@ -1,5 +1,7 @@
 # Explicit bounds for the sqrt(n log n) ray-height constant of branching random walks with heavy-tailed tilted drops
 
+Zenodo: [doi:10.5281/zenodo.24967266](https://doi.org/10.5281/zenodo.24967266) (all versions).
+
 Yitzchak Shmalo
 
 Consider a supercritical branching random walk on the real line under the assumptions of Theorem 1.2 of Aïdékon, Hu and Shi: after tilting by the critical parameter t* the displacement law nu has positive mean m and a polynomially heavy left tail. They proved that on survival the infimum over infinite rays xi of limsup_n V(xi_n)/sqrt(n log n) is a constant a_1 in (0, infinity), and asked for its value. We prove that 2 sqrt(m(p-1)/t*) <= a_1 <= 2 sqrt(m(q-2)/t*) whenever nu has a finite left moment of order p and the probability that some child is born below -y is at least e^(-t* y) y^(-q) for large y. When the two tails have matching exponents beta and beta+1 this gives a_1 = 2 sqrt(m(beta-1)/t*), for instance for Poisson offspring whose tilted law is a mixture of an atom and a law on the negative half-line with a regularly varying density. The bounds are optimal in the parameters of the hypotheses: for fixed values of these parameters the attainable values of a_1 form exactly the closed interval between the two bounds. For general laws the value of a_1 remains open. A family of reproduction laws with the same intensity measure, the same law of the set of occupied sites and the same law of the lowest child has a_1 = 2 sqrt(2-s) for 0 <= s <= 1, so a_1 also depends on how many siblings share a site.
